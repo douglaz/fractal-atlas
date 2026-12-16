@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractal Atlas v2 · Tacit Visual Cartography</title>
+  <link data-trunk rel="css" href="style.css" />
+  <link data-trunk rel="rust" data-wasm-opt="z" />
+</head>
+<body>
+  <main class="shell">
+    <header class="panel topbar">
+      <div class="brand">
+        <h1>Fractal Atlas</h1>
+        <span class="version-pill">v2 · Tacit Visual Cartography</span>
+      </div>
+      <div class="controls-right">
+        <div class="mode-tabs" role="tablist">
+          <button id="tab-bury" class="tab-btn active" type="button">1. Bury &amp; Derive</button>
+          <button id="tab-test" class="tab-btn" type="button">2. Memory Test</button>
+        </div>
+        <div class="salt-group">
+          <label class="label-sm" for="salt-input">World Seed</label>
+          <input id="salt-input" type="text" value="planet-mandelbrot" spellcheck="false" autocapitalize="off" autocomplete="off" />
+          <button id="btn-random-salt" class="btn" type="button">New World</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel map-panel">
+      <div class="nav-bar">
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Map hierarchy"></nav>
+        <div class="nav-actions">
+          <button id="btn-labels" class="btn" type="button" aria-pressed="false">Family Labels</button>
+          <button id="btn-back" class="btn" type="button" disabled>↑ Up</button>
+          <button id="btn-redrop" class="btn" type="button">Re-drop</button>
+          <button id="btn-explore" class="btn" type="button">Explore</button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div id="hud-step" class="status-text">Loading Fractal Atlas...</div>
+        <div id="hud-biome" class="status-biome"></div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="world-canvas" aria-label="World-seeded fractal map"></canvas>
+      </div>
+      <p class="map-note">Each seed redraws all four levels. Learn the landmarks by sight. Hover or enable Family Labels to see only shared family names.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="section-head">
+          <h2 id="route-title" class="section-title">Treasure Route (Anchors)</h2>
+          <span id="bits-badge" class="badge">0 bits</span>
+        </div>
+
+        <div id="stops-list" class="stops-list"></div>
+
+        <div class="entropy-wrap">
+          <div class="entropy-row">
+            <span>Maximum route search space</span>
+            <strong id="combos-label">0 combinations</strong>
+          </div>
+          <div class="entropy-track"><div id="entropy-fill" class="entropy-fill"></div></div>
+          <div class="entropy-meta">
+            <span>1 stop = 16 bits</span>
+            <span>2 stops = 32 bits</span>
+            <span>3+ = 48+ bits</span>
+          </div>
+        </div>
+
+        <div id="bury-box" class="sub-box">
+          <label class="label-sm" for="secret-input">Memory test note (in-RAM only, never saved)</label>
+          <div class="field-row">
+            <input id="secret-input" type="text" value="Cold vault #1 — buried on Fractal Atlas" />
+            <button id="btn-lock-test" class="btn btn-primary" type="button" disabled>Lock &amp; Test</button>
+          </div>
+        </div>
+
+        <div id="test-box" class="sub-box" style="display:none;">
+          <div id="test-status" class="banner-note">
+            Navigate back from memory, select the same anchor(s), and click <strong>Dig Here</strong>.
+          </div>
+          <div class="actions-row">
+            <button id="btn-dig" class="btn btn-primary" type="button" disabled>Dig Here</button>
+            <button id="btn-clear-test" class="btn" type="button">Reset Attempt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Cryptographic Derivation (Argon2id + HKDF)</h2>
+          <span id="kdf-badge" class="badge badge-ok">Argon2id</span>
+        </div>
+
+        <div class="kdf-stack">
+          <div>
+            <label class="label-sm" for="extra-pass">Optional Extra Passphrase</label>
+            <input id="extra-pass" type="password" placeholder="Leave empty to use the route and world seed" autocomplete="off" />
+          </div>
+
+          <div class="output-box">
+            <div class="output-label">
+              <span>24-Word BIP-39 Mnemonic</span>
+              <button id="copy-words" class="copy-mini" type="button">Copy</button>
+            </div>
+            <div id="words-out" class="words-line">—</div>
+          </div>
+
+          <div class="output-box">
+            <div class="output-label">
+              <span>Raw 256-Bit Entropy (Hex)</span>
+              <button id="copy-hex" class="copy-mini" type="button">Copy</button>
+            </div>
+            <div id="hex-out" class="mono-muted">—</div>
+          </div>
+
+          <div class="banner-note note-small">
+            Every route produces a valid mnemonic, including a route through a decoy world. A mnemonic encodes 256 bits, while the security of your recovery phrase depends on how unpredictable your route, world seed, and extra passphrase are.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

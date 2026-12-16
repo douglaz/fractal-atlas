@@ -1,0 +1,20 @@
+[package]
+name = "atlas-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+atlas-core = { path = "../atlas-core" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+bip39.workspace = true
+hex.workspace = true

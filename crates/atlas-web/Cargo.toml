@@ -1,0 +1,46 @@
+[package]
+name = "atlas-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+atlas-core = { path = "../atlas-core" }
+js-sys = "0.3"
+sha2.workspace = true
+hex.workspace = true
+wasm-bindgen = "=0.2.121"
+web-sys = { version = "0.3", features = [
+    "CanvasPattern",
+    "CanvasRenderingContext2d",
+    "Clipboard",
+    "CssStyleDeclaration",
+    "Crypto",
+    "Document",
+    "DomRect",
+    "DomTokenList",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlButtonElement",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlImageElement",
+    "HtmlInputElement",
+    "ImageData",
+    "MouseEvent",
+    "PointerEvent",
+    "Navigator",
+    "Performance",
+    "TextMetrics",
+    "Window",
+    "console",
+] }
+
+[dev-dependencies]
+roxmltree = "0.20"
+serde_json.workspace = true

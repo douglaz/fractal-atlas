@@ -1,0 +1,101 @@
+{
+  "spec_version": "fractal-atlas:v2",
+  "vectors": [
+    {
+      "name": "reference_world_home",
+      "universe_salt": "home",
+      "route": [
+        {
+          "r_idx": 3,
+          "d_idx": 2,
+          "b_idx": 5,
+          "o_idx": 7
+        }
+      ],
+      "extra_passphrase": "",
+      "expected": {
+        "canonical": "fractal-atlas:v2|u=686f6d65|r=03.02.05.07",
+        "spatial_bits": 16,
+        "ikm_hex": "a7827eeb5bd3abc69e7e7c0232286a0625f290440f31dddccafb1f1a5cd8cbd7",
+        "raw_entropy_hex": "9aa83b912d1a9ee7f8ac28b96b71b4f41ff2693d708b2948c33389d695702f68",
+        "bip39_passphrase": "one dove tone focus prepare initial tired lunar ride fortune honey trial you cruel volume badge citizen ecology smooth beauty harsh retreat sad burden",
+        "memory_test_key_hex": "1297932c31a4cfdfcb64854a8068beead5af838d31d8b95f4850f79a248df9d7"
+      }
+    },
+    {
+      "name": "same_family_different_anchor",
+      "universe_salt": "home",
+      "route": [
+        {
+          "r_idx": 3,
+          "d_idx": 2,
+          "b_idx": 5,
+          "o_idx": 13
+        }
+      ],
+      "extra_passphrase": "",
+      "expected": {
+        "canonical": "fractal-atlas:v2|u=686f6d65|r=03.02.05.13",
+        "spatial_bits": 16,
+        "ikm_hex": "026cb3c6d0d666c2f7d2d58a7ac0eb736a2b8629bb48bbd6018ec777c264c9e1",
+        "raw_entropy_hex": "edc244b35e7a3de0a767a9c006926b4273e2ddff80431a50588516b30d3f14cb",
+        "bip39_passphrase": "universe banana coast rude phrase utility outside vivid scale cruel onion lumber dilemma humble wrap anchor bottom lizard candy coin cotton panel farm hunt",
+        "memory_test_key_hex": "9091f4ec446277d937b2c249ee1e09aa51e28aace302b1c5bf9da40d4fb6598c"
+      }
+    },
+    {
+      "name": "same_indices_secret_world",
+      "universe_salt": "secret",
+      "route": [
+        {
+          "r_idx": 3,
+          "d_idx": 2,
+          "b_idx": 5,
+          "o_idx": 7
+        }
+      ],
+      "extra_passphrase": "",
+      "expected": {
+        "canonical": "fractal-atlas:v2|u=736563726574|r=03.02.05.07",
+        "spatial_bits": 16,
+        "ikm_hex": "2df2697f4e9e14c545914f1a152a0c711a0355edc5949ee15a9088397c8240d7",
+        "raw_entropy_hex": "75095e221e941418961ffd01f250cf5c34cab073150d9f15913b86fccce918d4",
+        "bip39_passphrase": "insect enough mass diamond donor arrange flash zero acid myth critic reveal erosion flag slush payment pair prosper exclude assume smoke innocent globe mimic",
+        "memory_test_key_hex": "943ab66571d24ab91cc1498d8e1bf3afeeec4f131fd829076cf81d22bdb3f56d"
+      }
+    },
+    {
+      "name": "three_stops_with_unicode_seed_and_extra",
+      "universe_salt": "  café|snow  ",
+      "route": [
+        {
+          "r_idx": 0,
+          "d_idx": 11,
+          "b_idx": 4,
+          "o_idx": 15
+        },
+        {
+          "r_idx": 15,
+          "d_idx": 6,
+          "b_idx": 12,
+          "o_idx": 3
+        },
+        {
+          "r_idx": 1,
+          "d_idx": 9,
+          "b_idx": 4,
+          "o_idx": 0
+        }
+      ],
+      "extra_passphrase": "étage de neige",
+      "expected": {
+        "canonical": "fractal-atlas:v2|u=636166c3a97c736e6f77|r=00.11.04.15>15.06.12.03>01.09.04.00",
+        "spatial_bits": 48,
+        "ikm_hex": "b951769190964697b34c510fdb4d95eb5d2b86d3b6ba71724af1ceac3279178c",
+        "raw_entropy_hex": "b3a779585a7c241ffb42e8fb36b5c849fa3f6a4826a672c25e2c89c0bbc8a154",
+        "bip39_passphrase": "recipe design figure reject seat avocado unfair fringe will remember improve negative physical release calm state index base menu bean arm tone luxury meat",
+        "memory_test_key_hex": "03832f448fbd00555005ecb7d957806d673c1f7ab0f7b1c5a3afa9be87e76ebc"
+      }
+    }
+  ]
+}

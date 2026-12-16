@@ -1,0 +1,5 @@
+unstable_features = true
+imports_granularity = "Module"
+group_imports = "StdExternalCrate"
+reorder_impl_items = true
+blank_lines_upper_bound = 2

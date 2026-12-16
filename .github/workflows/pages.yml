@@ -1,0 +1,52 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Run release tests
+        run: cargo test --release --locked
+      - name: Verify v2 conformance vectors
+        run: cargo run --release --locked -p atlas-cli -- verify-vectors --path test-vectors/v2.json
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.2,wasm-bindgen-cli@0.2.121
+          fallback: none
+      - name: Build WebAssembly app
+        working-directory: crates/atlas-web
+        run: trunk build --release
+      - name: Disable Jekyll processing
+        run: touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
